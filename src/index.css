@@ -1,10 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import 'tailwindcss';
+
+@theme {
+  --color-navy: #142b45;
+  --color-deep: #102338;
+  --color-gold: #c5a46d;
+  --color-bronze: #80602f;
+  --color-ivory: #f7f5f0;
+  --color-ink: #242b33;
+  --color-muted: #4c5661;
+  --color-beige: #e8e4db;
+  --font-sans: "Inter", sans-serif;
+  --font-heading: "Manrope", sans-serif;
+  --animate-arrive: arrive .58s ease-out both;
+  --animate-drawer: drawer .25s ease-out both;
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes drawer {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+}
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  body { color: var(--color-ink); background: var(--color-ivory); }
+  h1, h2, h3 { font-family: var(--font-heading); }
+  button:not(:disabled) { cursor: pointer; }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
     outline: 2px solid currentColor;
