@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Explore CLAY CONSULTS’ business advisory, project management, people development and digital marketing services, and connect with experts to turn ideas into measurable growth.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
