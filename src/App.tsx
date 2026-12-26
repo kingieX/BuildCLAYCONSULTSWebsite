@@ -113,28 +113,19 @@ function Icon({ name, size = 20 }: { name: string; size?: number }) {
   );
 }
 function BrandMark({ size = 38 }: { size?: number }) {
+  const mask = "url('/clay/mark.webp') center / contain no-repeat";
   return (
-    <svg
+    <span
       aria-hidden="true"
-      width={size}
-      height={size}
-      viewBox="0 0 44 44"
-      fill="none"
-      className="shrink-0"
-    >
-      <path
-        d="M22 2.5 41.5 13.5v17L22 41.5 2.5 30.5v-17L22 2.5Z"
-        stroke="currentColor"
-        strokeWidth="1.7"
-      />
-      <path
-        d="M22 8.5 36 16.5 22 24.5 8 16.5 22 8.5Zm14 13L22 29.5 8 21.5m28 5L22 34.5 8 26.5"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+      className="inline-block shrink-0 bg-current"
+      style={{
+        width: size,
+        maxWidth: "100%",
+        aspectRatio: "1.017",
+        mask,
+        WebkitMask: mask,
+      }}
+    />
   );
 }
 function A({
@@ -166,24 +157,16 @@ function A({
     />
   );
 }
-function Logo() {
+function Logo({ light = false }: { light?: boolean }) {
   return (
-    <A
-      href="/"
-      aria-label="CLAY CONSULTS home"
-      className="inline-flex min-h-11 w-fit items-center gap-2.5"
-    >
-      <span className="text-gold">
-        <BrandMark />
-      </span>
-      <span className="flex flex-col font-heading leading-none">
-        <span className="text-[24px] font-extrabold tracking-[.12em]">
-          CLAY
-        </span>
-        <span className="mt-1 text-[12px] font-bold tracking-[.23em]">
-          CONSULTS
-        </span>
-      </span>
+    <A href="/" className="inline-flex min-h-11 w-fit items-center">
+      <img
+        src={light ? "/clay/logo-light.webp" : "/clay/logo.webp"}
+        alt="CLAY CONSULTS home"
+        width={900}
+        height={255}
+        className="h-11 w-auto sm:h-12 lg:h-14"
+      />
     </A>
   );
 }
@@ -549,7 +532,7 @@ function Footer() {
         className={`${wrap} grid gap-8 py-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_.85fr_1.15fr_1fr]`}
       >
         <div>
-          <Logo />
+          <Logo light />
           <p className="mt-5 font-heading text-lg font-bold text-gold">
             Beyond Ideas. Into Impact.
           </p>
@@ -1692,10 +1675,7 @@ function NotFound() {
           </Button>
         </div>
       </div>
-      <div
-        aria-hidden="true"
-        className="mx-auto text-gold [&>svg]:h-auto [&>svg]:max-w-full"
-      >
+      <div aria-hidden="true" className="mx-auto text-gold [&>span]:max-w-full">
         <BrandMark size={240} />
       </div>
     </section>
