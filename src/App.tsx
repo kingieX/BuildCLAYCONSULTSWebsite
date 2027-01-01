@@ -249,9 +249,7 @@ function Heading({
         {title}
       </h2>
       {desc && (
-        <p
-          className={`mt-4 max-w-[660px] ${copy} ${light ? "text-[#e6efe9]" : ""}`}
-        >
+        <p className={`mt-4 max-w-[660px] ${light ? "text-[#e6efe9]" : ""}`}>
           {desc}
         </p>
       )}
@@ -491,7 +489,7 @@ function Header() {
 }
 const contacts = [
   [email, `mailto:${email}`, "mail"],
-  ["08068529259", "tel:+2348068529259", "phone"],
+  // ["08068529259", "tel:+2348068529259", "phone"],
   ["09161493016", "tel:+2349161493016", "phone"],
   [
     "Instagram: @clayconsults",
@@ -1332,15 +1330,15 @@ const contactFields = [
     label: "Service Required",
     placeholder: "Select a service",
   },
-  {
-    name: "subject",
-    label: "Subject",
-    placeholder: "What would you like to discuss?",
-  },
+  // {
+  //   name: "subject",
+  //   label: "Subject",
+  //   placeholder: "What would you like to discuss?",
+  // },
   {
     name: "message",
     label: "Message",
-    placeholder: "Tell us a little about your goals and how we can help.",
+    placeholder: "Share more details about your enquiry",
   },
 ];
 const emailConfig = {
